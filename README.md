@@ -31,6 +31,12 @@ A responsive Flask dashboard prototype for smart irrigation. It includes a SQLit
 
 SQLite initializes automatically in `instance/agrismart.db` with demonstration history. The database is local to this project and can be removed to reset the demo.
 
+## Deploy on Render
+
+The repository includes a Render Blueprint in `render.yaml`. Open the [Render deployment page](https://render.com/deploy?repo=https://github.com/Karthika-08048/AgriSmart), sign in, connect the GitHub repository, and deploy the `agrismart` web service. Render installs `requirements.txt`, runs Flask with Gunicorn, and checks `/healthz`.
+
+The included free web service uses an ephemeral filesystem, so SQLite settings and readings can reset when the service restarts or redeploys. Use a paid persistent disk or move the database to a managed PostgreSQL service if deployed data must survive restarts. Add `OPENWEATHER_API_KEY` in the Render service's environment settings to enable live weather; otherwise the dashboard labels its fallback as a demo forecast.
+
 ## Optional OpenWeather data
 
 Without an API key the app clearly labels its fallback conditions as a **Demo forecast**. To use OpenWeather current conditions, provide an API key and optional city before starting Flask:
